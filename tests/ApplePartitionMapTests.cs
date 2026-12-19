@@ -6,10 +6,24 @@ public class ApplePartitionMapTests
 {
     [Theory]
     [InlineData("test.iso")]
+    public void Ctor_Stream(string diskName)
+    {
+        ReadPartitions(diskName);
+    }
+
+    // CD images of 515 MB to 684 MB, kept in Git LFS. CI checks out without LFS and leaves these out with
+    // --filter "Samples!=Large".
+    [Theory]
+    [Trait("Samples", "Large")]
     [InlineData("archive.org/details/cdrom-golden-orchard-10/GoldenOrchard1.0.iso")]
     [InlineData("archive.org/details/cdrom-golden-orchard-12/GoldenOrchard1.2.iso")]
     [InlineData("macintoshrepository.org/24254-mactech-vol-1-12-1-17/MacTech-vol-1-12.toast")]
-    public void Ctor_Stream(string diskName)
+    public void Ctor_Stream_LargeImage(string diskName)
+    {
+        ReadPartitions(diskName);
+    }
+
+    private static void ReadPartitions(string diskName)
     {
         var filePath = Path.Combine("Samples", diskName);
         using var stream = File.OpenRead(filePath);
